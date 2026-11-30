@@ -3,7 +3,7 @@
 All notable changes to the SIO06 Vehicle Wakeup Unit firmware (`fw-sio06-01-02-default`) are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [2.3.0] - 2026-11-27
+## [2.3.0] - 2026-11-30
 
 Release candidates: 2.3.0-rc.1 to 2.3.0-rc.7.
 
@@ -47,6 +47,9 @@ Release candidates: 2.3.0-rc.1 to 2.3.0-rc.7.
 - Logging connection stopped working after a port scan (e.g. nmap).
 - Possible memory leaks in the REST API (GET of global parameters, PUT `/repl`, low-memory error paths).
 - Null pointer dereference in the AMC131M0x ADC driver.
+- Metric `number_packets_received{type="lost"}` was incremented by 1 per gap in the TRDP sequence counter
+  instead of by the number of lost packets.
+- Metric `number_packets_received{type="seq_old"}` never counted delayed (old) TRDP packets.
 
 ## [2.2.2] - 2025-11-26
 
